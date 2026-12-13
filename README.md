@@ -1,66 +1,60 @@
 # H.A.S. Design Lab 홈페이지
 
-호서대학교 권영재 교수 연구실(H.A.S. Design Lab, Happiness & Space Design) 홈페이지의 소스입니다.
+호서대학교 실내디자인학과 권영재 교수 연구실 H.A.S. Design Lab의 홈페이지. 「행복한 공간 만들기」 연구·사업 사이트를 바탕으로 기존 연구실 홈페이지(www.haslab.kr, 저장소 `yjkweon9923/haslab`)의 랩 소개, 교수 약력, 연구업적, 주요 프로젝트, 2026 공공디자인 실험실, 15주 강의 슬라이드, 언어 전환을 합쳤다(2026-12-13). 정적 사이트(HTML, CSS, JS)이고 GitHub Pages로 공개한다.
 
 - 주소: https://www.haslab.kr
-- 방식: HTML 파일로 된 정적 사이트를 GitHub Pages로 배포합니다. 따로 서버나 데이터베이스가 없습니다.
-- 반영: 이 저장소의 `main` 브랜치에 올리면 1~2분 뒤 사이트에 자동으로 반영됩니다.
+- 저장소: https://github.com/yjkweon9923/haslab (`main` 브랜치를 올리면 1~2분 뒤 반영). 2026-12-14 통합본으로 바꿨고, 그 전의 연구실 홈페이지는 이 저장소의 커밋 기록에 남아 있다.
+- 통합 전 작업 저장소 `armula92/haslab-business`(브랜치 `haslab-main`)는 보관용이다. 앞으로는 이 저장소에서 고친다.
+- 색: armula.com처럼 검정(#0A0A0B)과 흑연색 단계 바탕, 녹색 한 계열(#74C468, 로고색 #013D00)을 강조 포인트로. 사진은 원래 색 그대로.
 
----
+## 쪽 구성
 
-## 1. 폴더 구성
-
-| 파일·폴더 | 내용 |
+| 쪽 | 내용 |
 |---|---|
-| `index.html` | 첫 화면(연구실 소개, 철학, 활동, 메뉴) |
-| `research.html` | 연구업적 |
-| `projects.html` | 주요 프로젝트 |
-| `book.html` | 「디자인으로 행복할 수 있을까?」 도서 소개 |
-| `happy-space.html` | 행복한 공간 레시피 30선. **직접 고치지 말고** `_src/`에서 만든다(아래 4번) |
-| `lecture.html` | 강의 「환경심리 기반 공간디자인」 소개와 주차별 목록 |
-| `lecture/week01.html` ~ `week15.html` | 주차별 강의 슬라이드(웹). 공통 스타일은 `lecture/assets/` |
-| `lab-plan.html` | 2026 공공디자인 실험실 세부계획 |
-| `assets/` | 사이트 공통 이미지, 로고, `site.css`(디자인), `site.js`(움직임) |
-| `assets/docs/` | 내려받기용 문서(PDF) |
-| `_src/` | 레시피 페이지를 만드는 원본: `recipes.json`(내용), `happy-space.template.html`(틀), `build.py`(생성) |
-| `CNAME` | 사이트 도메인(`www.haslab.kr`). **지우지 마십시오** |
-| `.nojekyll` | GitHub Pages가 파일을 그대로 쓰게 하는 표시. 지우지 마십시오 |
+| `index.html` | 첫 화면(연구실 대표), 바로가기, 랩의 철학, 숫자 띠, 사업 흐름(연구 → 원형 → 컨설팅 → 실증), 교수 소개, 최근 기록 |
+| `lab.html` | 랩 소개: 철학, 연구 체계 네 축, 약속, 교수 소개(학력, 경력, 활동), 활동 사진, 연락처 |
+| `publications.html` | 연구업적: 학술논문, 저서·학술발표, 국제 초대작품전 |
+| `projects.html` | 주요 프로젝트: 리빙랩, 시민 참여, 정책·진흥계획, 관련 기사 |
+| `press.html` | 보도자료: 보도 개요(2026-12-10 배포, 한국도로공사 사장 표창), 언론 보도 4건, 홍익대 공공디자인센터 기사. 새 기사는 이 쪽 `#news` 목록과 홈의 보도 구역(`_src/pages/index.html`)에 한 줄씩 더함 |
+| `lab-plan.html` | 2026 공공디자인 실험실 세부계획(액티브 웨이크업). PDF `assets/docs/` |
+| `lecture/week01~15.html` | 15주 강의 슬라이드(옛 www.haslab.kr에서 옮김, 슬라이드 디자인은 예전 그대로) |
+| `happy-space.html`, `lecture.html` | 옛 주소를 새 쪽(`recipes.html`, `learn.html#lecture`)으로 넘기는 쪽 |
+| `about.html` | 정의, 행복의 네 조건, 사업 구조(컨설팅, 앱, 책자), 지키는 원칙, H.A.S. Lab |
+| `research.html` | 콘텐츠 연구(레시피 6묶음, 환경심리 원리), 공간 원형 연구(R1~R6), 대상 공간, 근거 검토 |
+| `evidence.html` | 연구 12편(확인된 결과, 읽을 때 주의, 현장에 쓰려면), 인용 원칙, 정책과 프로젝트 11건, 설계 제안 5가지, 행동유도성과 넛지 연구 요지 |
+| `cases.html` | 실증 사례 60선(이론 6갈래, 영역, 자료 종류, 나라, 찾기, 상세 창. `cases.html#c12`로 바로 열림) |
+| `business.html` | 공간 컨설팅형, 현장 실증형, 공간 콘텐츠 기획형, 파일럿 모집, 협업 모델(CSR, 거버넌스, 캠페인 5단계), 6단계 절차, 견적, 문답, 문의 |
+| `toolkit.html` | 여섯 단계, 공간 경험 점검(24문항), 디자인 팔레트, 작게 시험하기(지표), 현장 기록지 3종, 공간디자인 체크리스트(25문항), 120분 진찰 세션과 툴킷 상자, 저장한 기록 |
+| `book.html` | 책 『디자인으로 행복한 공간 만들기』(원고 가제 『디자인으로 행복할 수 있을까?』, 표지는 입체 목업 `images/book-mockup.png`(`tools/make_book_mockup.py`), 평면 표지 `images/book-cover.jpg`는 단행본 인쇄용 PDF 1쪽)의 쓰임, 7부 20장의 장별 요지(원고 전문은 싣지 않음), 더 읽을거리 |
+| `learn.html` | 15주 강의(슬라이드는 www.haslab.kr/lecture/), 컨설팅 앱 샘플 소개, 내려받기 |
+| `app/` | 컨설팅 앱 샘플 v0.1(정적 앱, 녹색으로 바꿈). `app/book.pdf`는 툴킷 책자 샘플 v0.1 |
+| `files/` | 대기실 예시 컨설팅 보고서(가상 사례) |
+| `recipes.html` | 레시피 30선(묶음, 장소, 난이도, 비용, 찾기, 상세 창. `recipes.html#r3`으로 바로 열림) |
+| `records.html` | 실증·연구 기록(분류별) |
 
----
+## 고치는 법
 
-## 2. 글을 고칠 때
+- 공통 머리 메뉴, 바닥, 메타: `_src/build.py`. 쪽 본문: `_src/pages/*.html`. 고친 뒤 `python3 _src/build.py`.
+- 데이터는 쪽이 열릴 때 읽으므로 고쳐도 다시 빌드하지 않는다.
+  - 실증·연구 기록 `data/records.json`. 더할 때는 `python3 tools/add_record.py --cat 실증 --status 진행 --title "..." --body "..."`.
+  - 레시피 30선 `data/recipes.json`(옛 `_src/recipes.json`을 옮긴 것, 이제 이 파일이 원본).
+  - 점검 문항, 시범 레시피 R1~R6, 근거 E1~E4, 팔레트 재료 `data/toolkit.json`(원본 툴킷 책자 샘플 v0.1).
+  - 책, 연구 12편, 정책과 프로젝트, 체크리스트와 더 읽을거리, 사례 60선 `data/book.json`, `studies.json`, `policy.json`, `library.json`, `cases.json`. 손으로 고치지 않고 원고 저장소 `~/Documents/armula/happy-space-book`을 고친 뒤 `python3 tools/import_book.py`로 다시 만든다.
+- 미리보기: 저장소에서 `python3 -m http.server 8765` 후 `http://127.0.0.1:8765`. 파일을 바로 열면 데이터를 읽지 못한다.
 
-1. 고칠 페이지의 HTML 파일을 엽니다. 예: 연구업적은 `research.html`.
-2. 바꿀 문장을 찾아 글자만 고칩니다. `<p>`, `<h2>` 같은 꺾쇠 표시와 `class="…"`는 그대로 둡니다.
-3. 저장한 뒤 브라우저로 그 파일을 열어 확인하고, GitHub에 올립니다(5번).
+## 툴킷 기록의 저장
 
-간단한 수정은 GitHub 웹사이트에서 바로 할 수 있습니다. 저장소에서 파일을 열고 연필 아이콘(Edit)을 눌러 고친 뒤 **Commit changes**를 누르면 됩니다.
+점검, 팔레트, 기록지는 쓰는 사람의 브라우저(localStorage)에만 저장한다. 서버로 보내지 않으며, 「파일로 내보내기」와 「파일 불러오기」(JSON)로 기기와 사람 사이에 옮긴다. 여러 컨설턴트가 한 곳에 기록을 모으려면 앱 기획서의 관리형 백엔드(Supabase 등)가 필요하다.
 
-## 3. 사진을 바꾸거나 더할 때
+## 출처
 
-- 사진은 `assets/`에 넣습니다. 파일 이름은 영문 소문자와 하이픈으로 짓습니다(예: `workshop-2026.jpg`).
-- 가로 1600–2000px, JPG로 저장하면 화질과 속도가 적당합니다. 5MB가 넘는 원본은 줄여서 넣으십시오.
-- HTML에서 기존 사진 파일 이름(예: `assets/workshop.jpg`)을 새 이름으로 바꾸면 됩니다.
-- 같은 이름으로 덮어쓰면 HTML을 고칠 필요가 없습니다. 브라우저에 예전 사진이 남아 보이면 새로고침(Ctrl+F5)하십시오.
+- 내용: Drive `[랩]/HAS Lab. business/`의 기초 기획안 v1.0, 창업 기초 기획안, 컨설팅 앱 개발 기획서, 툴킷 책자 샘플 v0.1(모두 2026-11-10).
+- 사진, 로고, 레시피 30선, 연구실 소개, 연구업적, 프로젝트, 강의 슬라이드: 통합 전 www.haslab.kr(이 저장소의 2026-12-14 이전 기록).
+- 책자 쪽 이미지 `images/book-*.jpg`: 툴킷 책자 샘플 v0.1의 1, 4, 6, 7, 18, 19쪽.
+- 책, 연구, 사례: `~/Documents/armula/happy-space-book`(manuscript, sources/cases60_final.py). 원자료 Drive `armula/집필자료/20260116 [영재] 디자인으로 행복할 수 있을까/`.
+- 강의(15주 계획서), 논문 「행동유도성과 넛지 기반 공공공간 설계의 행태 변화 효과」, 전문컨설팅보고서, 앱과 책자 샘플(2026-11-10): 같은 Drive 폴더. 앱 화면 `images/app-*.jpg`는 녹색으로 바꾼 앱에서 찍음.
 
-## 4. 행복한 공간 레시피를 고칠 때
-
-`happy-space.html`은 `_src/recipes.json`의 내용으로 자동 생성됩니다. 내용은 `recipes.json`만 고칩니다.
-
-- `parts`: 여섯 묶음(마음을 편안하게, 몸을 회복하게, 머리를 맑게, 기분을 다독이게, 몸을 움직이게, 사람을 연결하게)
-- `recipes`: 레시피 30개. 하나는 다음 항목으로 되어 있습니다.
-  `part`(묶음 번호), `title`(제목), `lead`(한 줄 요약), `level`(난이도 ★), `cost`(비용 ₩), `places`(적용 장소 목록), `problem`(문제 상황), `steps`(방법 목록), `why`(원리), `evidence`(연구 근거 목록), `tips`(팁), `ref`(참고문헌)
-
-고친 뒤 이 폴더에서 다음을 실행하면 `happy-space.html`이 다시 만들어집니다.
-
-```
-python3 _src/build.py
-```
-
-- Windows에서는 `python _src/build.py`로 실행하고, 한글이 깨지는 오류가 나면 먼저 `set PYTHONUTF8=1`을 입력하십시오.
-- `recipes.json`은 쉼표와 따옴표 하나만 빠져도 오류가 납니다. 고친 뒤 위 명령이 "30 recipes"처럼 끝나는지 확인하십시오.
-
-## 5. 사이트에 반영하기
+## 사이트에 반영하기
 
 가장 쉬운 방법은 **GitHub Desktop**입니다.
 
@@ -71,7 +65,9 @@ python3 _src/build.py
 
 명령어로 할 때는 `git add .` → `git commit -m "고친 내용"` → `git push`입니다.
 
-## 6. 도메인과 GitHub Pages 설정
+변경 전에 `python3 _src/build.py`로 쪽을 다시 만든다(머리 메뉴, 바닥, 쪽 본문을 고쳤을 때).
+
+## 도메인과 GitHub Pages 설정
 
 - 도메인: `haslab.kr`(반값도메인, 다우기술 등록). 만료일 **2029년 9월 28일**. 만료 전에 갱신해야 사이트 주소가 유지됩니다.
 - DNS 설정(도메인 관리 화면):
@@ -84,17 +80,8 @@ python3 _src/build.py
 - GitHub Pages: 저장소 **Settings → Pages**에서 Source는 `main` 브랜치 `/ (root)`, Custom domain은 `www.haslab.kr`, **Enforce HTTPS** 켜기.
 - 저장소 소유자가 바뀌면 `www`의 CNAME 값을 새 소유자 아이디로 바꿔야 합니다. 바꾼 뒤 HTTPS가 다시 켜지기까지 최대 하루가 걸릴 수 있습니다.
 
-## 7. 디자인 원칙(요약)
+- `CNAME` 파일(`www.haslab.kr`)과 `.nojekyll`은 지우지 않는다.
 
-사이트를 고칠 때 아래 원칙을 지키면 지금의 인상이 유지됩니다. 자세한 기준은 원자료 폴더의 「디자인_가이드.md」에 있습니다.
+## 원자료
 
-- 강조색은 로고색 진녹색 `#013D00` 하나만 씁니다.
-- 둥근 모서리를 쓰지 않습니다(사진, 버튼, 박스 모두 각지게).
-- 01, 02 같은 두 자리 번호를 쓰지 않습니다. 순서가 필요하면 "1주차", "Step 1"처럼 씁니다.
-- 정보는 박스로 감싸지 않고 여백과 얇은 선으로 나눕니다.
-- 글꼴은 Pretendard, 한글은 어절 단위로 줄을 바꿉니다.
-- 이모지 아이콘, 여러 색 강조, 그림자 남용을 피합니다.
-
-## 8. 원자료
-
-사이트를 만들 때 쓴 원자료(로고 원본과 CDR, 연구업적·교육업적 PDF, 프로젝트 목록, 활동 사진, 강의자료, 도서 원고 등)는 Google Drive의 `HAS Lab_홈페이지` 폴더에 있습니다. 이 저장소에는 사이트에 실제로 쓰는 파일만 넣습니다. 이력서 같은 개인 문서는 공개 저장소에 올리지 마십시오.
+사이트를 만들 때 쓴 원자료(로고 원본과 CDR, 연구업적·교육업적 PDF, 프로젝트 목록, 활동 사진, 강의자료, 도서 원고 등)는 Google Drive의 `[랩]/HAS Lab_홈페이지`, `[랩]/HAS Lab. business` 폴더에 있습니다. 이 저장소에는 사이트에 실제로 쓰는 파일만 넣습니다. 이력서 같은 개인 문서는 공개 저장소에 올리지 마십시오.

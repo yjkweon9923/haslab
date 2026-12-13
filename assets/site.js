@@ -1,124 +1,54 @@
-// Scroll reveal
-(function () {
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(el => io.observe(el));
-})();
-
-// Mobile nav
-(function () {
-  const nav = document.getElementById('nav');
-  const toggle = document.getElementById('navToggle');
-  if (!nav || !toggle) return;
-  toggle.addEventListener('click', () => nav.classList.toggle('open'));
-  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-})();
-
-// Language: Google 웹사이트 번역기로 한국어(원문) / 영어 / 중국어 전환
-(function () {
-  const links = {
-    ko: document.querySelector('.lang-ko'),
-    en: document.querySelector('.lang-en'),
-    zh: document.querySelector('.lang-zh')
-  };
-  if (!links.ko) return;
-  const target = { en: 'en', zh: 'zh-CN' };
-
-  const host = location.hostname;
-  const domains = ['', host, host.replace(/^www\./, '.')];
-  function setCookie(v) {
-    domains.forEach(d => {
-      document.cookie = 'googtrans=' + v + '; path=/' + (d ? '; domain=' + d : '') + (v ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT');
+/* 공통: 모바일 메뉴, 떠오르기, 맨 위로, 하위 메뉴 표시 */
+(function(){
+  const body=document.body, burger=document.querySelector('.burger'), mm=document.getElementById('mobileMenu');
+  if(burger&&mm){
+    burger.addEventListener('click',()=>{
+      const open=!mm.classList.contains('open');
+      mm.classList.toggle('open',open);body.classList.toggle('menu-open',open);
+      burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
     });
+    mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')}));
   }
-  function current() {
-    const m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
-    const v = m ? decodeURIComponent(m[1]) : '';
-    if (/\/zh/.test(v)) return 'zh';
-    if (/\/en/.test(v)) return 'en';
-    return 'ko';
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  window.HAS_reveal=root=>(root||document).querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+  HAS_reveal();
+  const top=document.querySelector('.to-top');
+  if(top) addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
+  /* 하위 쪽 안내 띠: 보이는 구역 표시 */
+  const sn=document.querySelectorAll('.subnav a[href^="#"]');
+  if(sn.length){
+    const map=new Map([...sn].map(a=>[a.getAttribute('href').slice(1),a]));
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sn.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'-40% 0px -55% 0px'});
+    map.forEach((a,id)=>{const s=document.getElementById(id);s&&so.observe(s)});
   }
-  function go(lang) {
-    setCookie('');
-    if (target[lang]) setCookie('/ko/' + target[lang]);
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    location.replace(url.toString());
-  }
-
-  // ?lang=ko / ?lang=en / ?lang=zh 로 공유 가능한 링크
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q in links) { go(q); return; }
-
-  Object.keys(links).forEach(lang => {
-    const a = links[lang];
-    if (a) a.addEventListener('click', e => { e.preventDefault(); if (current() !== lang) go(lang); });
+  /* 대화창 닫기 공통 */
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('.d-close');if(c){c.closest('dialog').close();return}
+    if(e.target.tagName==='DIALOG'&&e.target.classList.contains('panel'))e.target.close();
   });
-
-  const lang = current();
-  if (links[lang]) links[lang].setAttribute('aria-current', 'true');
-  if (lang === 'ko') return;
-
-  const holder = document.createElement('div');
-  holder.id = 'google_translate_element';
-  holder.hidden = true;
-  document.body.appendChild(holder);
-  window.gtInit = function () {
-    new google.translate.TranslateElement({ pageLanguage: 'ko', includedLanguages: 'en,zh-CN', autoDisplay: false }, 'google_translate_element');
-  };
-  const s = document.createElement('script');
-  s.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit';
-  document.body.appendChild(s);
 })();
 
-// Popup pages: <a data-popup="제목" href="page.html">
-(function () {
-  const links = document.querySelectorAll('a[data-popup]');
-  if (!links.length) return;
+/* 데이터 읽기(같은 폴더의 data/*.json) */
+window.HAS_json=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw new Error(p);return r.json()};
+window.HAS_esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  const pop = document.createElement('div');
-  pop.className = 'popup';
-  pop.setAttribute('role', 'dialog');
-  pop.setAttribute('aria-modal', 'true');
-  pop.innerHTML = '<div class="popup-box"><div class="popup-bar"><span></span><a target="_blank" rel="noopener">새 창으로 열기 ↗</a><button class="popup-close" type="button" aria-label="닫기">×</button></div><iframe title=""></iframe></div>';
-  document.body.appendChild(pop);
-  const title = pop.querySelector('.popup-bar span');
-  const ext = pop.querySelector('.popup-bar a');
-  const frame = pop.querySelector('iframe');
-  const close = pop.querySelector('.popup-close');
-  let opener = null;
-
-  function open(a) {
-    opener = a;
-    const href = a.getAttribute('href');
-    title.textContent = a.dataset.popup || a.textContent.trim();
-    frame.title = title.textContent;
-    ext.href = href;
-    frame.src = href + (href.indexOf('?') < 0 ? '?' : '&') + 'embed=1';
-    pop.classList.add('open');
-    document.body.classList.add('popup-lock');
-    close.focus();
-  }
-  function hide() {
-    pop.classList.remove('open');
-    document.body.classList.remove('popup-lock');
-    frame.src = 'about:blank';
-    if (opener) opener.focus();
-  }
-
-  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a); }));
-  close.addEventListener('click', hide);
-  pop.addEventListener('click', e => { if (e.target === pop) hide(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop.classList.contains('open')) hide(); });
-})();
-
-// Inside a popup (?embed=1): keep embed mode on links to other pages of this site
-(function () {
-  if (!document.documentElement.classList.contains('embed')) return;
-  document.querySelectorAll('a[href$=".html"]:not([target])').forEach(a => {
-    a.setAttribute('href', a.getAttribute('href') + '?embed=1');
-  });
+/* 언어: 구글 웹사이트 번역기로 한국어(원문), 영어, 중국어 전환(옛 www.haslab.kr 방식 그대로).
+   ?lang=ko, ?lang=en, ?lang=zh 링크로 공유할 수 있다. */
+(function(){
+  const links={ko:document.querySelector('.lang-ko'),en:document.querySelector('.lang-en'),zh:document.querySelector('.lang-zh')};
+  if(!links.ko)return;
+  const target={en:'en',zh:'zh-CN'};
+  const host=location.hostname, domains=['',host,host.replace(/^www\./,'.')];
+  const setCookie=v=>domains.forEach(d=>{document.cookie='googtrans='+v+'; path=/'+(d?'; domain='+d:'')+(v?'':'; expires=Thu, 01 Jan 1970 00:00:00 GMT')});
+  const current=()=>{const m=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);const v=m?decodeURIComponent(m[1]):'';return /\/zh/.test(v)?'zh':/\/en/.test(v)?'en':'ko'};
+  const go=lang=>{setCookie('');if(target[lang])setCookie('/ko/'+target[lang]);const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())};
+  const q=new URLSearchParams(location.search).get('lang');
+  if(q in links){go(q);return}
+  Object.keys(links).forEach(l=>links[l].addEventListener('click',e=>{e.preventDefault();if(current()!==l)go(l)}));
+  const lang=current();
+  links[lang].setAttribute('aria-current','true');
+  if(lang==='ko')return;
+  const holder=document.createElement('div');holder.id='google_translate_element';holder.hidden=true;document.body.appendChild(holder);
+  window.gtInit=()=>new google.translate.TranslateElement({pageLanguage:'ko',includedLanguages:'en,zh-CN',autoDisplay:false},'google_translate_element');
+  const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.body.appendChild(s);
 })();
